@@ -1,4 +1,4 @@
-# History-Aware RAG for PDF Q&A
+# RAG with Chat History for PDF Q&A
 
 A history-aware RAG (Retrieval-Augmented Generation) chatbot for PDFs, with a
 **FastAPI** backend and a **Streamlit** frontend. Upload a PDF, then ask
