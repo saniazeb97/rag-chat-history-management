@@ -23,8 +23,8 @@ calls these two endpoints and displays the conversation.
 ### Install
 
 ```bash
-git clone https://github.com/saniazeb97/history-aware-RAG.git
-cd history-aware-RAG
+git clone https://github.com/saniazeb97/rag-chat-history-management.git
+cd rag-chat-history-management
 pip install -r requirements.txt
 ```
 
@@ -53,7 +53,7 @@ Uploads a PDF, chunks and embeds it, and saves a FAISS index.
   ```
 
 ### `POST /chat/`
-Answers a question about a previously-uploaded document, using
+Answers a question about a previously uploaded document, using
 session-scoped chat history for follow-up-question awareness.
 
 - **Request body**:
