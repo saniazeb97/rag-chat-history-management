@@ -1,26 +1,47 @@
 # RAG with Chat History for PDF Q&A
 
-A history-aware RAG (Retrieval-Augmented Generation) chatbot for PDFs, with a
-**FastAPI** backend and a **Streamlit** frontend. Upload a PDF, then ask
-questions about it including follow-up questions that reference earlier
-turns in the conversation.
+A history-aware Retrieval-Augmented Generation (RAG) chatbot for PDFs, built using **FastAPI, Streamlit, LangChain, FAISS, and Ollama**.
+
+Users can upload a PDF, ask questions, and submit follow-up queries that reference previous conversation turns.
+
+## Features
+
+- PDF text extraction, chunking, and vector indexing.
+- Semantic similarity search using FAISS.
+- History-aware query reformulation.
+- Session-specific chat history management.
+- Document-grounded responses and out-of-context handling.
+- RAG chain caching for reduced initialization overhead.
+- Local LLM inference and embeddings using Ollama.
+- Backend logging and response time monitoring.
 
 ## Architecture
 
 ```
-Streamlit frontend  --(HTTP)-->  FastAPI backend
-                                       |
-                          /upload_pdf/  --> chunk, embed, save FAISS index
-                          /chat/        --> history-aware retrieval + QA
+Streamlit Frontend
+        |
+   FastAPI Backend
+        |
+        |-- /upload_pdf/
+        |     PDF → Chunking → Embeddings → FAISS
+        |
+        |-- /chat/
+              Question + Chat History
+                       |
+              Query Reformulation
+                       |
+              FAISS Retrieval
+                       |
+              LLM Answer Generation
+                       |
+              Update Chat History
 ```
 
-Both the document upload **and** the actual chat/question-answering are
-served by the FastAPI backend. The frontend is a thin client that just
-calls these two endpoints and displays the conversation.
+The FastAPI backend handles document processing, retrieval, answer generation, and conversation history, while Streamlit provides the user interface.
 
 ## Setup
 
-### Install
+### Installation
 
 ```bash
 git clone https://github.com/saniazeb97/rag-chat-history-management.git
@@ -28,40 +49,36 @@ cd rag-chat-history-management
 pip install -r requirements.txt
 ```
 
-### Run
+### Configure Ollama
 
-**Start the FastAPI backend:**
+Install [Ollama](https://ollama.com/download) and download the embedding model:
+
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+ollama pull nomic-embed-text
 ```
 
-**Start the Streamlit frontend**:
+Download the generation model configured in `app/services.py` and start Ollama:
+
+```bash
+ollama serve
+```
+
+### Run the Application
+
+**Start the FastAPI backend:**
+
+```bash
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+**Start the Streamlit frontend in a separate terminal:**
+
 ```bash
 cd streamlit
 streamlit run main.py
 ```
 
-## API Reference
 
-### `POST /upload_pdf/`
-Uploads a PDF, chunks and embeds it, and saves a FAISS index.
+The system uses previous conversation turns to resolve contextual references and retrieve relevant document information.
 
-- **Request**: multipart form-data, key `file`
-- **Response**:
-  ```json
-  {"status": "success", "message": "PDF processed successfully!", "doc_id": "..."}
-  ```
-
-### `POST /chat/`
-Answers a question about a previously uploaded document, using
-session-scoped chat history for follow-up-question awareness.
-
-- **Request body**:
-  ```json
-  {"doc_id": "...", "session_id": "...", "question": "What is Phase 1?"}
-  ```
-- **Response**:
-  ```json
-  {"status": "success", "answer": "..."}
-  ```
-
+**Note:** Conversation history is maintained in memory and is reset when the backend restarts.
