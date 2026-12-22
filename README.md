@@ -77,8 +77,4 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 cd streamlit
 streamlit run main.py
 ```
-
-
 The system uses previous conversation turns to resolve contextual references and retrieve relevant document information.
-
-**Note:** Conversation history is maintained in memory and is reset when the backend restarts.
