@@ -11,7 +11,7 @@ def upload_pdf_to_backend(uploaded_file) -> dict:
         response = requests.post(
             UPLOAD_ENDPOINT,
             files={"file": (uploaded_file.name, uploaded_file, "application/pdf")},
-            timeout=120,
+            timeout=600,
         )
         return response.json()
     except Exception as e:
@@ -23,7 +23,7 @@ def ask_backend(doc_id: str, session_id: str, question: str) -> dict:
         response = requests.post(
             CHAT_ENDPOINT,
             json={"doc_id": doc_id, "session_id": session_id, "question": question},
-            timeout=120,
+            timeout=600,
         )
         return response.json()
     except Exception as e:
